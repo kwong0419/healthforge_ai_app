@@ -3,7 +3,6 @@ import json
 from datetime import datetime
 from typing import Dict, Any, List
 
-from pypdf import PdfReader
 
 SAVE_FORMAT = "healthforge-plan"
 SAVE_VERSION = 1
@@ -48,6 +47,11 @@ def load_plan_file(raw: bytes) -> Dict[str, Any]:
 
 
 def _extract_plan_from_pdf(raw: bytes) -> bytes:
+    # Imported here so the rest of the app still loads if the PDF library is missing.
+    try:
+        from pypdf import PdfReader
+    except ImportError:
+        raise PlanFileError("Reading PDFs isn't available right now. Upload the .json plan file instead.") from None
     try:
         attachments = PdfReader(io.BytesIO(raw)).attachments
     except Exception:

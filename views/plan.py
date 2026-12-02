@@ -11,7 +11,6 @@ import streamlit as st
 
 from services.planner import HealthForgePlanner, failed_safety_audit
 from services.plan_storage import serialize_plan
-from services.pdf_export import build_plan_pdf
 from ui.alerts import show_error_alert
 from ui.components import render_plan, selected_swap_ids, selected_meal_swap_ids, clear_swap_selection, render_swap_choices
 
@@ -21,6 +20,9 @@ def cached_plan_pdf(plan: dict, profile: dict | None, meal_log: list, chat_histo
     # Download buttons need their data on every rerun; only rebuild when the plan changes.
     # The PDF carries the full save data, so it can be uploaded later to reload the plan.
     save_data = serialize_plan(profile=profile, plan=plan, meal_log=meal_log, chat_history=chat_history)
+    # Imported here so the page still loads if the PDF library is missing; the
+    # Download PDF button shows the error instead.
+    from services.pdf_export import build_plan_pdf
     return build_plan_pdf(plan, profile, save_data=save_data)
 
 
