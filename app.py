@@ -48,7 +48,7 @@ def main() -> None:
     page = st.navigation(pages, position="hidden")
 
     if has_plan:
-        st.markdown(f'<div class="hf-brand">💪 {APP_NAME}</div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="hf-brand">{APP_NAME}</div>', unsafe_allow_html=True)
         render_nav_bar(pages, page)
         render_flash_message()
 

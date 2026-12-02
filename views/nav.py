@@ -46,11 +46,10 @@ _NAV = {"My Plan": ("Plan", "plan"), "Coach": ("Coach", "coach"), "Meals": ("Mea
 
 
 def render_nav_bar(pages: list, current: st.Page) -> None:
-    """A row of pill links to each page, with the current one highlighted."""
-    with st.container(key="hf_inline_nav"):
-        columns = st.columns(len(pages))
-        for column, page in zip(columns, pages, strict=True):
+    """A tab bar of text links to each page, with the current one underlined."""
+    with st.container(key="hf_nav"):
+        for page in pages:
             label, slug = _NAV.get(page.title, (page.title, "page"))
             active = "_active" if page.title == current.title else ""
-            with column.container(key=f"hf_nav_{slug}{active}"):
-                st.page_link(page, label=label, icon=page.icon)
+            with st.container(key=f"hf_tab_{slug}{active}"):
+                st.page_link(page, label=label)

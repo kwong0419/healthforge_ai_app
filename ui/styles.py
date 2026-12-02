@@ -50,24 +50,30 @@ a {{ color: {ACCENT} !important; }}
     color: {ACCENT} !important; fill: {ACCENT} !important;
 }}
 
-/* Brand line and the bar of page links at the top of every page */
-.hf-brand {{ color: {ACCENT}; font-weight: 700; font-size: 1.15rem; margin: -0.5rem 0 0.25rem; }}
-.st-key-hf_inline_nav {{ padding: 0.2rem 0 0.4rem; }}
-.st-key-hf_inline_nav [data-testid="stHorizontalBlock"] {{ gap: 0.4rem !important; }}
-.st-key-hf_inline_nav [data-testid="stPageLink-NavLink"] {{
-    justify-content: center; border: 1px solid rgba(128, 128, 128, 0.35); border-radius: 999px;
-    padding: 0.3rem 0.4rem; margin: 0; white-space: nowrap;
+/* Brand line and the tab bar of page links at the top of every page */
+.hf-brand {{ font-weight: 700; font-size: 1.05rem; letter-spacing: 0.01em; margin: -0.75rem 0 0.4rem; }}
+.st-key-hf_nav {{
+    flex-direction: row !important; flex-wrap: nowrap; gap: 0 !important;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.3); margin-bottom: 0.75rem;
 }}
-.st-key-hf_inline_nav [data-testid="stPageLink-NavLink"]:hover {{ border-color: {ACCENT}; background: {ACCENT_TINT}; }}
-.st-key-hf_inline_nav [data-testid="stPageLink-NavLink"] p {{ font-weight: 600; }}
-.st-key-hf_inline_nav [class*="_active"] [data-testid="stPageLink-NavLink"] {{
-    background: {ACCENT}; border-color: {ACCENT};
+/* Streamlit pulls page links up and down with negative margins; keep them inside the bar */
+.st-key-hf_nav [data-testid="stElementContainer"] {{ margin: 0 !important; }}
+.st-key-hf_nav [data-testid="stElementContainer"], .st-key-hf_nav [style*="width"],
+.st-key-hf_nav > div {{ width: auto !important; flex: 0 0 auto; }}
+.st-key-hf_nav [data-testid="stPageLink-NavLink"] {{
+    background: transparent !important; border-radius: 0; margin: 0 0 -1px 0;
+    padding: 0.55rem 1rem; border-bottom: 2px solid transparent;
 }}
-.st-key-hf_inline_nav [class*="_active"] [data-testid="stPageLink-NavLink"] p,
-.st-key-hf_inline_nav [class*="_active"] [data-testid="stPageLink-NavLink"] span {{ color: #ffffff !important; }}
+.st-key-hf_nav [data-testid="stPageLink-NavLink"] p {{
+    font-size: 0.95rem; font-weight: 500; opacity: 0.75; white-space: nowrap;
+}}
+.st-key-hf_nav [data-testid="stPageLink-NavLink"]:hover p {{ color: {ACCENT} !important; opacity: 1; }}
+.st-key-hf_nav [class*="_active"] [data-testid="stPageLink-NavLink"] {{ border-bottom-color: {ACCENT}; }}
+.st-key-hf_nav [class*="_active"] [data-testid="stPageLink-NavLink"] p {{
+    color: {ACCENT} !important; font-weight: 600; opacity: 1;
+}}
 @media (max-width: 420px) {{
-    .st-key-hf_inline_nav [data-testid="stPageLink-NavLink"] {{ padding: 0.3rem 0.15rem; }}
-    .st-key-hf_inline_nav [data-testid="stPageLink-NavLink"] p {{ font-size: 0.85rem; }}
+    .st-key-hf_nav [data-testid="stPageLink-NavLink"] {{ padding: 0.5rem 0.75rem; }}
 }}
 
 /* The day picker: a row of radio buttons drawn as pills */
