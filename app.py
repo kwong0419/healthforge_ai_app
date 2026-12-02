@@ -10,6 +10,7 @@ st.set_page_config(
 from config import APP_NAME
 from ui.scroll import scroll_to
 from ui.styles import inject_styles
+from ui.components import render_brand
 from views.nav import all_pages, render_nav_bar
 from views.shared import init_session_state, sync_browser_storage
 
@@ -48,7 +49,7 @@ def main() -> None:
     page = st.navigation(pages, position="hidden")
 
     if has_plan:
-        st.markdown(f'<div class="hf-brand">{APP_NAME}</div>', unsafe_allow_html=True)
+        render_brand(APP_NAME)
         render_nav_bar(pages, page)
         render_flash_message()
 

@@ -8,8 +8,19 @@ from services.planner import HealthForgePlanner, failed_safety_audit
 from ui.alerts import show_error_alert
 
 
+def render_brand(app_name: str, hero: bool = False) -> None:
+    """The site's name set as a logo, e.g. "HEALTHFORGE AI" with "AI" in the accent color."""
+    name, _, last = app_name.rpartition(" ")
+    if name and last.upper() == "AI":
+        text = f'{html.escape(name)} <span class="hf-brand-ai">{html.escape(last)}</span>'
+    else:
+        text = html.escape(app_name)
+    css_class = "hf-brand hf-brand-hero" if hero else "hf-brand"
+    st.markdown(f'<div class="{css_class}">{text}</div>', unsafe_allow_html=True)
+
+
 def render_header(app_name: str, tagline: str) -> None:
-    st.title(app_name)
+    render_brand(app_name, hero=True)
     st.caption(tagline)
 
 

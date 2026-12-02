@@ -51,7 +51,16 @@ a {{ color: {ACCENT} !important; }}
 }}
 
 /* Brand line and the tab bar of page links at the top of every page */
-.hf-brand {{ font-weight: 700; font-size: 1.05rem; letter-spacing: 0.01em; margin: -0.75rem 0 0.4rem; }}
+.hf-brand {{
+    font-size: 1.9rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+    line-height: 1.1; margin: -0.75rem 0 0.5rem;
+}}
+.hf-brand .hf-brand-ai {{ color: {ACCENT}; }}
+.hf-brand-hero {{ font-size: 2.6rem; margin: 0 0 0.25rem; }}
+@media (max-width: 420px) {{
+    .hf-brand {{ font-size: 1.6rem; }}
+    .hf-brand-hero {{ font-size: 2.1rem; }}
+}}
 .st-key-hf_nav {{
     flex-direction: row !important; flex-wrap: nowrap; gap: 0 !important;
     border-bottom: 1px solid rgba(128, 128, 128, 0.3); margin-bottom: 0.75rem;
